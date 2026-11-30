@@ -1,16 +1,18 @@
 (ns aoc.fetch
-  (:require [clojure.java.io :as io]
+  (:require [clojure.edn :as edn]
+            [clojure.java.io :as io]
             [clojure.string :as str])
   (:import (java.net URI)
            (java.net.http HttpClient HttpRequest HttpResponse$BodyHandlers)))
 
-(def year 2026)
+(def config (edn/read-string (slurp "config.edn")))
 
 (defn- download [day]
-  (let [req  (-> (HttpRequest/newBuilder
+  (let [{:keys [year session user-agent]} config
+        req  (-> (HttpRequest/newBuilder
                   (URI. (format "https://adventofcode.com/%d/day/%d/input" year day)))
-                 (.header "Cookie" (str "session=" (str/trim (slurp ".session"))))
-                 (.header "User-Agent" "github.com/yourname/aoc-2026")
+                 (.header "Cookie" (str "session=" session))
+                 (.header "User-Agent" user-agent)
                  (.build))
         resp (.send (HttpClient/newHttpClient) req (HttpResponse$BodyHandlers/ofString))]
     (if (= 200 (.statusCode resp))
