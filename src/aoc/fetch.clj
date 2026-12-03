@@ -39,4 +39,4 @@
     (str f)))
 
 (comment
-  (new-day 2))
+  (new-day 1))

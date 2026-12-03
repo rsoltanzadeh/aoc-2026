@@ -16,23 +16,11 @@
        (map (comp Integer/parseInt first))
        (reduce *)))
 
-(defn solution2 [s least-common?]
-  (->> s
-       (#(str/split % #"\n"))
-       frequencies
-       (sort-by second)
-       (#(if least-common?
-           %
-           (reverse %)))
-       (take 3)
-       (map (comp Integer/parseInt first))
-       (reduce *)))
-
 (defn part1 [s]
-  (solution2 s false))
+  (solution s true))
 
 (defn part2 [s]
-  (solution2 s true))
+  (solution s false))
 
 (comment
   (part1 input)
